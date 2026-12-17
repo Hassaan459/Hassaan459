@@ -11,6 +11,8 @@
 - 🚀 Shipped **FixForFlex** to the Chrome Web Store and Firefox Add-ons, with 160+ users
 - 🧩 I've built browser extensions, desktop apps, computer vision and 3D for the web
 
+<p align="center"><img src="assets/city.svg" alt="Commit City: a night city that grows from my GitHub contributions" width="100%"></p>
+
 ---
 
 ## Featured projects
