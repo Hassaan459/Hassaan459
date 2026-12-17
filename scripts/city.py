@@ -16,8 +16,16 @@ def fetch():
 
 days = dict(json.load(open(sys.argv[1])) if len(sys.argv) > 1 else fetch())
 last = dt.date.fromisoformat(max(days))
-start = last - dt.timedelta(days=(last.weekday() + 1) % 7 + 7 * (WEEKS - 1))   # a Sunday
-W, H, TX, TY, OX, OY = 1200, 700, 34, 17, 270, 130
+this_sunday = last - dt.timedelta(days=(last.weekday() + 1) % 7)
+# only as much land as has been built on: 12 to 26 weeks
+first = dt.date.fromisoformat(min([k for k, v in days.items() if v] or [max(days)]))
+WEEKS = max(12, min(WEEKS, (this_sunday - first).days // 7 + 2))
+start = this_sunday - dt.timedelta(days=7 * (WEEKS - 1))
+TX = min(46, 940 // (WEEKS + 7))
+TY = TX // 2
+OX = 600 - (WEEKS - 7) * TX // 2
+OY = 660 - (WEEKS + 7) * TY
+W, H = 1200, 700
 
 def pt(u, v, z=0):
     return (OX + (u - v) * TX, OY + (u + v) * TY - z)
@@ -51,10 +59,10 @@ for w, d in cells:
     cx, cy = pt(w + .5, d + .5)
     if not n:
         r = rng.random()
-        if r < .16:   # tree
+        if r < .34:   # tree
             o.append('<rect x="%.1f" y="%.1f" width="3" height="8" fill="#4a3b2c"/><circle cx="%.1f" cy="%.1f" r="7" fill="%s"/>'
                      % (cx - 1.5, cy - 8, cx, cy - 12, rng.choice(['#1f6f54', '#2a8565', '#1b5c48'])))
-        elif r < .21:  # street lamp
+        elif r < .44:  # street lamp
             o.append('<rect x="%.1f" y="%.1f" width="2" height="14" fill="#5b6785"/><circle cx="%.1f" cy="%.1f" r="7" fill="#ffd27a" opacity=".18"/>'
                      '<circle cx="%.1f" cy="%.1f" r="2.5" fill="#ffe2a3"/>' % (cx - 1, cy - 14, cx, cy - 15, cx, cy - 15))
         continue
