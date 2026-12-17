@@ -20,7 +20,7 @@
 <td width="50%" valign="top">
 <a href="https://hassaan459.github.io/fixforflex.html"><img src="assets/fixforflex.png" alt="FixForFlex" width="100%"></a>
 <h3>FixForFlex</h3>
-<p>A browser extension that rebuilds the FAST-NU FLEX student portal. Used by 160+ people on Chrome and Firefox.</p>
+<p>A browser extension that rebuilds the FAST-NU FLEX student portal. Used by 180+ people on Chrome and Firefox.</p>
 <p><sub>JavaScript · CSS · Manifest V3</sub></p>
 <p><a href="https://chromewebstore.google.com/detail/fixforflex/lpoiadgibcikiljlhhaampdcbdnjicga">Chrome Web Store</a> · <a href="https://addons.mozilla.org/addon/fixforflex/">Firefox Add-ons</a> · <a href="https://github.com/Hassaan459/FixForFlex">Code</a></p>
 </td>
